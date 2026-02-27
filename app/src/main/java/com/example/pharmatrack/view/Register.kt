@@ -1,6 +1,7 @@
 package com.example.pharmatrack.view
 
 import android.app.DatePickerDialog
+import android.content.Intent
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -341,10 +342,11 @@ fun RegisterBody() {
                                         if (dbSuccess) {
                                             Toast.makeText(
                                                 context,
-                                                dbMsg,
+                                                "Registration successful! Please login.",
                                                 Toast.LENGTH_SHORT
                                             ).show()
-                                            // TODO: Navigate to Login or Home
+                                            context.startActivity(Intent(context, Login::class.java))
+                                            (context as? ComponentActivity)?.finish()
                                         } else {
                                             Toast.makeText(
                                                 context,
@@ -390,7 +392,10 @@ fun RegisterBody() {
                         },
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clickable { /* Navigate to Login */ }
+                            .clickable {
+                                context.startActivity(Intent(context, Login::class.java))
+                                (context as? ComponentActivity)?.finish()
+                            }
                             .padding(vertical = 8.dp),
                         textAlign = TextAlign.Center,
                         color = Color.Gray

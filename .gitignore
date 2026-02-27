@@ -1,15 +1,33 @@
+# Gradle caches and build outputs
+.gradle/
+**/build/
+
+# Android Studio / IntelliJ IDEA
+/.idea/
 *.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
-/captures
-.externalNativeBuild
-.cxx
+.local.properties
 local.properties
+
+# Generated files
+captures/
+.cxx/
+.externalNativeBuild/
+
+# Logs
+*.log
+
+# Kotlin / Java
+*.class
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+
+# Secret material
+*.keystore
+
+# Temporary files
+*.tmp
+*.swp
+
+# OS generated files
+.DS_Store
+Thumbs.db

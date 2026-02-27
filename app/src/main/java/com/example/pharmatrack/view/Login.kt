@@ -2,6 +2,7 @@ package com.example.pharmatrack.view
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -30,7 +31,9 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.pharmatrack.R
+import com.example.pharmatrack.repository.UserRepoImpl
 import com.example.pharmatrack.ui.theme.Blue
+import com.example.pharmatrack.viewModel.UserViewModel
 
 class Login : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -44,9 +47,12 @@ class Login : ComponentActivity() {
 
 @Composable
 fun LoginBody() {
+    val userViewModel = remember { UserViewModel(UserRepoImpl()) }
+    
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     var visibility by remember { mutableStateOf(false) }
+    var isLoading by remember { mutableStateOf(false) }
 
     val context = LocalContext.current
 
@@ -174,8 +180,23 @@ fun LoginBody() {
 
                 Button(
                     onClick = {
-                        // Login Logic
+                        if (email.isBlank() || password.isBlank()) {
+                            Toast.makeText(context, "Please enter email and password", Toast.LENGTH_SHORT).show()
+                            return@Button
+                        }
+                        isLoading = true
+                        userViewModel.login(email, password) { success, message ->
+                            isLoading = false
+                            if (success) {
+                                Toast.makeText(context, "Login successful", Toast.LENGTH_SHORT).show()
+                                context.startActivity(Intent(context, HomeScreen::class.java))
+                                (context as? ComponentActivity)?.finish()
+                            } else {
+                                Toast.makeText(context, message ?: "Login failed", Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     },
+                    enabled = !isLoading,
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
@@ -185,11 +206,18 @@ fun LoginBody() {
                     ),
                     elevation = ButtonDefaults.buttonElevation(8.dp)
                 ) {
-                    Text(
-                        text = "LOGIN",
-                        fontSize = 16.sp,
-                        fontWeight = FontWeight.Bold
-                    )
+                    if (isLoading) {
+                        CircularProgressIndicator(
+                            modifier = Modifier.size(24.dp),
+                            color = Color.White
+                        )
+                    } else {
+                        Text(
+                            text = "LOGIN",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))

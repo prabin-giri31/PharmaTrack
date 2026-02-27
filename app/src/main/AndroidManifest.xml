@@ -18,7 +18,10 @@
             android:exported="true"
             android:label="@string/app_name"
             android:theme="@style/Theme.PharmaTrack">
-
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
         </activity>
         <activity
             android:name=".view.ForgotPassword"
@@ -31,26 +34,226 @@
             android:exported="false"
             android:label="@string/title_activity_register"
             android:theme="@style/Theme.PharmaTrack">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
-
-                <category android:name="android.intent.category.LAUNCHER" />
-            </intent-filter>
-
         </activity>
         <activity
             android:name=".view.Login"
             android:exported="false"
             android:label="@string/title_activity_login"
             android:theme="@style/Theme.PharmaTrack">
-
+        </activity>
+        <activity
+            android:name=".view.HomeScreen"
+            android:exported="false"
+            android:label="Home"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.Items"
+            android:exported="false"
+            android:label="Items"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.AddItem"
+            android:exported="false"
+            android:label="Add Item"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.Inventory"
+            android:exported="false"
+            android:label="Inventory"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.Sales"
+            android:exported="false"
+            android:label="Sales"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.SalesOrderScreen"
+            android:exported="false"
+            android:label="Create Sales Order"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CustomerScreen"
+            android:exported="false"
+            android:label="Add Customer"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.InvoiceScreen"
+            android:exported="false"
+            android:label="Create Invoice"
+            android:theme="@style/Theme.PharmaTrack">
         </activity>
         <activity
             android:name=".MainActivity"
             android:exported="false"
             android:label="@string/app_name"
             android:theme="@style/Theme.PharmaTrack">
-
+        </activity>
+        <!-- Purchase Module Activities -->
+        <activity
+            android:name=".view.Purchase"
+            android:exported="false"
+            android:label="Purchase"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.VendorDirectoryScreen"
+            android:exported="false"
+            android:label="Vendor Directory"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.VendorProfileScreen"
+            android:exported="false"
+            android:label="Vendor Profile"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.AddVendorScreen"
+            android:exported="false"
+            android:label="Add Vendor"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.POListScreen"
+            android:exported="false"
+            android:label="Purchase Orders"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.PODetailScreen"
+            android:exported="false"
+            android:label="PO Details"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CreatePOScreen"
+            android:exported="false"
+            android:label="Create PO"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.ReceiveListScreen"
+            android:exported="false"
+            android:label="Goods Receipt"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.ReceiveDetailScreen"
+            android:exported="false"
+            android:label="Receipt Details"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.RecordReceiptScreen"
+            android:exported="false"
+            android:label="Record Receipt"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <!-- Payables Module Activities -->
+        <activity
+            android:name=".view.BillsDashboardActivity"
+            android:exported="false"
+            android:label="Payables"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.BillsListActivity"
+            android:exported="false"
+            android:label="Bills"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.BillDetailActivity"
+            android:exported="false"
+            android:label="Bill Details"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CreateBillActivity"
+            android:exported="false"
+            android:label="Create Bill"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.PaymentListActivity"
+            android:exported="false"
+            android:label="Payments"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.PaymentDetailActivity"
+            android:exported="false"
+            android:label="Payment Details"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.RecordPaymentActivity"
+            android:exported="false"
+            android:label="Record Payment"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CreditListActivity"
+            android:exported="false"
+            android:label="Vendor Credits"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CreditDetailActivity"
+            android:exported="false"
+            android:label="Credit Details"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.CreateCreditActivity"
+            android:exported="false"
+            android:label="Create Credit"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <!-- SuperAdmin Module Activities -->
+        <activity
+            android:name=".view.AdminOverviewActivity"
+            android:exported="false"
+            android:label="Admin Dashboard"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.UserManagementActivity"
+            android:exported="false"
+            android:label="User Management"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.ActivityLogsActivity"
+            android:exported="false"
+            android:label="Activity Logs"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.SystemSettingsActivity"
+            android:exported="false"
+            android:label="System Settings"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <!-- Additional Activities -->
+        <activity
+            android:name=".view.WarehouseScreen"
+            android:exported="false"
+            android:label="Warehouses"
+            android:theme="@style/Theme.PharmaTrack">
+        </activity>
+        <activity
+            android:name=".view.ProfileSettingsScreen"
+            android:exported="false"
+            android:label="Settings"
+            android:theme="@style/Theme.PharmaTrack">
         </activity>
     </application>
 
